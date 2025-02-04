@@ -41,7 +41,7 @@ export class MaintenancesStack extends Stack {
     const getMaintenancesLambda = new NodejsFunction(this, 'GetMaintenancesHandler', {
       runtime: Runtime.NODEJS_18_X,
       functionName: 'getMaintenances',
-      entry: 'lib/lambdas/getMaintenances/index.ts',
+      entry: 'lib/lambdas/maintenances/getMaintenances/index.ts',
       handler: 'handler',
       bundling: {
         minify: true,
@@ -56,7 +56,7 @@ export class MaintenancesStack extends Stack {
     const getMaintenanceLambda = new NodejsFunction(this, 'GetMaintenanceHandler', {
       runtime: Runtime.NODEJS_18_X,
       functionName: 'getMaintenance',
-      entry: 'lib/lambdas/getMaintenance/index.ts',
+      entry: 'lib/lambdas/maintenances/getMaintenance/index.ts',
       handler: 'handler',
       bundling: {
         minify: true,
@@ -71,7 +71,7 @@ export class MaintenancesStack extends Stack {
     const postMaintenanceLambda = new NodejsFunction(this, 'PostMaintenanceHandler', {
       runtime: Runtime.NODEJS_18_X,
       functionName: 'postMaintenance',
-      entry: 'lib/lambdas/postMaintenance/index.ts', // Adjust this path to your actual entry file
+      entry: 'lib/lambdas/maintenances/postMaintenance/index.ts', // Adjust this path to your actual entry file
       handler: 'handler',
       bundling: {
         minify: true,
@@ -86,7 +86,7 @@ export class MaintenancesStack extends Stack {
     const putMaintenanceLambda = new NodejsFunction(this, 'PutMaintenanceHandler', {
       runtime: Runtime.NODEJS_18_X,
       functionName: 'putMaintenance',
-      entry: 'lib/lambdas/putMaintenance/index.ts',
+      entry: 'lib/lambdas/maintenances/putMaintenance/index.ts',
       handler: 'handler',
       bundling: {
         minify: true,
@@ -101,7 +101,7 @@ export class MaintenancesStack extends Stack {
     const deleteMaintenanceLambda = new NodejsFunction(this, 'DeleteMaintenanceHandler', {
       runtime: Runtime.NODEJS_18_X,
       functionName: 'deleteMaintenance',
-      entry: 'lib/lambdas/deleteMaintenance/index.ts',
+      entry: 'lib/lambdas/maintenances/deleteMaintenance/index.ts',
       handler: 'handler',
       bundling: {
         minify: true,
@@ -120,8 +120,8 @@ export class MaintenancesStack extends Stack {
     table.grantReadData(getMaintenanceLambda);
 
     const api = new RestApi(this, 'ApiGatewayPrimary', {
-      restApiName: 'ApiGateway1',
-      description: 'this is a basic rest api',
+      restApiName: 'Maintenances API',
+      description: 'API for managing maintenances',
       deployOptions: {
         // Configure stage settings
         throttlingRateLimit: props.throttlingRateLimit || 1000,
