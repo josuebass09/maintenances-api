@@ -133,18 +133,13 @@ export class CarsStack extends Stack {
       deployOptions: {
         throttlingRateLimit: props.throttlingRateLimit || 1000,
         throttlingBurstLimit: props.throttlingBurstLimit || 500,
-        dataTraceEnabled: true,
-        loggingLevel: apigateway.MethodLoggingLevel.INFO,
+        dataTraceEnabled: false,
+        loggingLevel: apigateway.MethodLoggingLevel.ERROR,
         metricsEnabled: true,
-        cacheClusterEnabled: true,
-        cacheClusterSize: '0.5',
         methodOptions: {
           '/*/*': {
             throttlingRateLimit: props.throttlingRateLimit || 1000,
             throttlingBurstLimit: props.throttlingBurstLimit || 500,
-            cachingEnabled: true,
-            cacheDataEncrypted: true,
-            cacheTtl: cdk.Duration.minutes(5),
           }
         },
         stageName: props.stageName,
