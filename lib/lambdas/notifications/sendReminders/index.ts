@@ -1,8 +1,8 @@
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
-import { scanTable, scanTableWithFilter, findRecord } from '../../../services/dynamo';
+import { scanTable, findRecord } from '../../../services/dynamo';
 import { Maintenance } from '../../../models/maintenance';
 import { CarOwner } from '../../../models/carOwner';
-import { Car } from '../../../models/car';
+import { Car, CarKeys } from '../../../models/car';
 import { buildReminderEmail } from '../../../utils/emailTemplates';
 
 const sesClient = new SESClient({});
@@ -64,15 +64,9 @@ export const handler = async () => {
         continue;
       }
 
-      // Look up car for display info (best-effort, not required)
-      let car: Car | undefined;
-      const matchedCars = await scanTableWithFilter<Car>(
-        carsTable,
-        '#id = :id',
-        { ':id': maintenance.carId },
-        { '#id': 'id' }
-      );
-      car = matchedCars[0];
+      // Look up car for display info (best-effort, not required).
+      // carId holds the car's license plate, which is the cars table partition key.
+      const car = await findRecord<Car>(carsTable, CarKeys.PrimaryKey, maintenance.carId);
 
       const { subject, htmlBody } = buildReminderEmail(maintenance, owner, car, daysUntil);
 
