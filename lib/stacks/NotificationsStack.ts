@@ -45,10 +45,11 @@ export class NotificationsStack extends Stack {
     carOwnersTable.grantReadData(sendRemindersLambda);
     carsTable.grantReadData(sendRemindersLambda);
 
-    // Grant SES send permission
+    // Grant SES send permission, only as the configured sender address
     sendRemindersLambda.addToRolePolicy(new iam.PolicyStatement({
       actions: ['ses:SendEmail', 'ses:SendRawEmail'],
       resources: ['*'],
+      conditions: { StringEquals: { 'ses:FromAddress': props.fromEmail } },
     }));
 
     // EventBridge rule: daily at 9:00 AM UTC

@@ -66,11 +66,15 @@ describe('NotificationsStack', () => {
     });
   });
 
-  it('lets the reminder Lambda send email through SES', () => {
+  it('lets the reminder Lambda send email through SES only as the configured sender', () => {
     notifications().hasResourceProperties('AWS::IAM::Policy', {
       PolicyDocument: {
         Statement: Match.arrayWith([
-          Match.objectLike({ Action: Match.arrayWith(['ses:SendEmail']), Effect: 'Allow' }),
+          Match.objectLike({
+            Action: Match.arrayWith(['ses:SendEmail']),
+            Effect: 'Allow',
+            Condition: { StringEquals: { 'ses:FromAddress': 'noreply@example.com' } },
+          }),
         ]),
       },
     });
