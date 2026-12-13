@@ -1,0 +1,13 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      aws:
+        patterns: ["@aws-sdk/*", "aws-cdk", "aws-cdk-lib", "constructs"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

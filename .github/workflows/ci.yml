@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, typecheck, unit + infra tests, synth
+    runs-on: ubuntu-latest
+    env:
+      STAGE_NAME: ci
+      SES_FROM_EMAIL: noreply@example.com
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm test -- --ci
+      - run: npm run synth
+
+  e2e:
+    name: E2E on local AWS emulator (Floci)
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run local:up
+      - run: npm run local:deploy
+      - run: npm run local:smoke
+      - name: Emulator logs
+        if: failure()
+        run: docker compose logs --tail 300
