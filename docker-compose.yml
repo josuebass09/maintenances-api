@@ -1,0 +1,18 @@
+# Local AWS emulator (Floci, https://github.com/floci-io/floci) for development and CI.
+# Lambda functions run as sibling containers, so Floci needs the Docker socket.
+services:
+  floci:
+    image: floci/floci:1.5.18
+    container_name: maintenances-floci
+    ports:
+      - "4566:4566"
+    environment:
+      FLOCI_DEFAULT_ACCOUNT_ID: "000000000000"
+      FLOCI_DEFAULT_REGION: us-east-1
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:4566/_localstack/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 20

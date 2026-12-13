@@ -7,7 +7,12 @@
     "test": "jest",
     "cdk": "cdk",
     "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix"
+    "lint:fix": "eslint . --ext .ts --fix",
+    "synth": "cdk synth --quiet",
+    "local:up": "docker compose up -d --wait",
+    "local:deploy": "scripts/local-deploy.sh",
+    "local:smoke": "scripts/local-smoke.sh",
+    "local:down": "docker compose down"
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.25.9",
