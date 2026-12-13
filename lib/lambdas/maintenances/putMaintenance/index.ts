@@ -9,7 +9,10 @@ export const handler = async (event: APIGatewayProxyEvent) => {
   console.debug('EVENT: \n' + JSON.stringify(event, null, 2));
 
   const tableName = process.env.maintenanceTable as string;
-  const value = event.pathParameters?.name!;
+  const value = event.pathParameters?.name;
+  if (!value) {
+    return buildResponse(HttpStatus.BAD_REQUEST, { message: 'name path parameter is required' });
+  }
   const key = MaintenanceKeys.PrimaryKey;
 
   const parsed = parseBody(MaintenanceUpdateSchema, event.body);

@@ -47,6 +47,10 @@ export const buildReminderEmail = (
       ? `🔧 Due today: ${maintenance.name}`
       : `🚗 Reminder: ${maintenance.name} due in ${daysUntil} days`;
 
+  const intro = isOverdue
+    ? 'Your vehicle has a maintenance item that\'s past due. Take action to avoid potential issues.'
+    : 'This is a friendly reminder about an upcoming maintenance for your vehicle.';
+
   const htmlBody = `
 <!DOCTYPE html>
 <html lang="en">
@@ -78,10 +82,7 @@ export const buildReminderEmail = (
                 Hi <strong>${owner.firstName}</strong>,
               </p>
               <p style="margin:0 0 20px;font-size:15px;color:#4b5563;">
-                ${isOverdue
-                  ? "Your vehicle has a maintenance item that's past due. Take action to avoid potential issues."
-                  : "This is a friendly reminder about an upcoming maintenance for your vehicle."
-                }
+                ${intro}
               </p>
 
               <!-- Maintenance card -->

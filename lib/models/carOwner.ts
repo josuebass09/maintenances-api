@@ -27,6 +27,6 @@ export enum CarOwnerKeys {
 }
 
 export const DEFAULT_NOTIFICATION_PREFERENCES: NotificationPreferences = {
-    emailEnabled: true,
-    daysBeforeReminder: [30, 7, 1, 0],
+  emailEnabled: true,
+  daysBeforeReminder: [30, 7, 1, 0],
 };

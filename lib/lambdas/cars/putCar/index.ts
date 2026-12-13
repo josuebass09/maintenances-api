@@ -9,7 +9,10 @@ export const handler = async (event: APIGatewayProxyEvent) => {
   console.debug('EVENT: \n' + JSON.stringify(event, null, 2));
 
   const tableName = process.env.carsTable as string;
-  const value = event.pathParameters?.licensePlate!;
+  const value = event.pathParameters?.licensePlate;
+  if (!value) {
+    return buildResponse(HttpStatus.BAD_REQUEST, { message: 'licensePlate path parameter is required' });
+  }
   const key = CarKeys.PrimaryKey;
 
   const parsed = parseBody(CarUpdateSchema, event.body);
