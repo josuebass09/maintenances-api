@@ -16,7 +16,7 @@
   },
   "devDependencies": {
     "@babel/eslint-parser": "^7.25.9",
-    "@types/aws-lambda": "^8.10.145",
+    "@types/aws-lambda": "^8.10.165",
     "@types/jest": "^29.5.14",
     "@types/node": "^22.5.4",
     "@types/uuid": "^10.0.0",
