@@ -79,7 +79,7 @@ export async function findRecord<T>(tableName: string, key: string, value: strin
     return response.Item as T;
   } catch (error) {
     console.error('Error:', error);
-    throw new Error('Error retrieving the maintenance record');
+    throw new Error('Error retrieving the maintenance record', { cause: error });
   }
 }
 

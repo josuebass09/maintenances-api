@@ -18,17 +18,23 @@ export const CarSchema = z.object({
 
 export const CarUpdateSchema = CarSchema.partial().omit({ licensePlate: true });
 
-export const MaintenanceRequestSchema = z.object({
+const intervalMonths = z.number().int().min(1).max(60);
+
+const MaintenanceFields = z.object({
   name: z.string().min(1, 'Name is required'),
   type: z.nativeEnum(MaintenanceType),
   product: z.string().min(1, 'Product is required'),
   odometer: z.number().int().min(0),
   carId: z.string().min(1, 'Car ID is required'),
   ownerId: z.string().min(1, 'Owner ID is required'),
-  intervalMonths: z.number().int().min(1).max(60).optional().default(6),
+  intervalMonths: intervalMonths.optional(),
 });
 
-export const MaintenanceUpdateSchema = MaintenanceRequestSchema.partial().omit({ name: true });
+// The 6-month default applies only when a maintenance is created. Zod 4 applies defaults inside
+// .partial() too, so the update schema is built from fields that have no default.
+export const MaintenanceRequestSchema = MaintenanceFields.extend({ intervalMonths: intervalMonths.optional().default(6) });
+
+export const MaintenanceUpdateSchema = MaintenanceFields.partial().omit({ name: true });
 
 export const CarOwnerSchema = z.object({
   firstName: z.string().min(1, 'First name is required'),
@@ -58,7 +64,7 @@ export const parseBody = <T>(schema: z.ZodSchema<T>, body: string | null): { dat
 
   const result = schema.safeParse(parsed);
   if (!result.success) {
-    const messages = result.error.errors.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
+    const messages = result.error.issues.map(e => `${e.path.join('.')}: ${e.message}`).join(', ');
     return { error: messages };
   }
 
