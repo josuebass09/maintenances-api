@@ -1,4 +1,4 @@
-import {v4 as uuidv4} from 'uuid';
+import { randomUUID } from 'node:crypto';
 import {DynamoDBClient} from '@aws-sdk/client-dynamodb';
 import {
   DeleteCommand,
@@ -21,7 +21,7 @@ export type UpdateResult<T> = {
 
 export const addRecord = async(tableName: string, item: any) => {
   const maintenanceItem = {
-    id: uuidv4(),
+    id: randomUUID(),
     ...item,
     createdAt: new Date().toISOString()
   };

@@ -1,6 +1,6 @@
 import {DeleteCommand, DynamoDBDocumentClient, GetCommand, PutCommand, ScanCommand, UpdateCommand} from '@aws-sdk/lib-dynamodb';
 import {addRecord, deleteRecord, findRecord, scanTable, updateRecord} from '../../lib/services/dynamo';
-import {v4 as uuidv4} from 'uuid';
+import { randomUUID } from 'node:crypto';
 import {Maintenance, MaintenanceRequest} from '../../lib/models/maintenance';
 import {createMockMaintenanceRecord} from '../mocks/maintenances';
 
@@ -22,7 +22,7 @@ jest.mock('@aws-sdk/lib-dynamodb', () => {
   };
 });
 
-jest.mock('uuid');
+jest.mock('node:crypto', () => ({ ...jest.requireActual('node:crypto'), randomUUID: jest.fn() }));
 
 describe('Dynamo Service', () => {
   describe('addRecord', () => {
@@ -31,7 +31,7 @@ describe('Dynamo Service', () => {
     beforeEach(() => {
       jest.clearAllMocks();
       mockSend = (DynamoDBDocumentClient.from as jest.Mock)().send;
-      (uuidv4 as jest.Mock).mockReturnValue('mocked-uuid');
+      (randomUUID as jest.Mock).mockReturnValue('mocked-uuid');
       jest.spyOn(Date.prototype, 'toISOString').mockReturnValue('2024-01-01T00:00:00.000Z');
     });
 
@@ -74,7 +74,7 @@ describe('Dynamo Service', () => {
       const tableName = 'TestTable';
       const firstItem = {name: 'First Item'};
       const secondItem = {name: 'Second Item'};
-      (uuidv4 as jest.Mock).mockReturnValueOnce('first-uuid').mockReturnValueOnce('second-uuid');
+      (randomUUID as jest.Mock).mockReturnValueOnce('first-uuid').mockReturnValueOnce('second-uuid');
       mockSend.mockResolvedValue({});
       const record1 = await addRecord(tableName, firstItem);
       const record2 = await addRecord(tableName, secondItem);
