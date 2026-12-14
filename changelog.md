@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-14
+
+### Changed
+
+- zod 4. The maintenance update schema no longer has a default, so an update without `intervalMonths` keeps the stored value (zod 4 applies defaults inside `.partial()`). New tests cover validation.
+- ESLint 10 with a flat config (`eslint.config.mjs`) and typescript-eslint 8.
+- AWS CDK, AWS SDK v3 clients, `@types/node` and `@types/aws-lambda` updated.
+- A failed DynamoDB read keeps the original error as `cause`.
+
+### Removed
+
+- The unused `@babel/eslint-parser` dev dependency.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
