@@ -1,6 +1,17 @@
 {
   "name": "maintenances-api",
   "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/josuebass09/maintenances-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/josuebass09/maintenances-api/issues"
+  },
+  "homepage": "https://github.com/josuebass09/maintenances-api#readme",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
