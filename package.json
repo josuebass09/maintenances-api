@@ -30,7 +30,7 @@
     "@types/aws-lambda": "^8.10.165",
     "@types/jest": "^29.5.14",
     "@types/node": "^26.6.12",
-    "aws-cdk": "^2.1150.0",
+    "aws-cdk": "^2.1151.0",
     "clear": "^0.1.0",
     "esbuild": "^0.28.1",
     "eslint": "^10.17.0",
@@ -42,9 +42,9 @@
     "typescript-eslint": "^8.76.0"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1189.0",
-    "@aws-sdk/client-ses": "^3.1189.0",
-    "@aws-sdk/lib-dynamodb": "^3.1189.0",
+    "@aws-sdk/client-dynamodb": "^3.1193.0",
+    "@aws-sdk/client-ses": "^3.1193.0",
+    "@aws-sdk/lib-dynamodb": "^3.1193.0",
     "aws-cdk-lib": "^2.279.0",
     "constructs": "^10.8.1",
     "dotenv": "^16.4.5",
